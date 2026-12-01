@@ -74,6 +74,7 @@ class BMC:
         ROOT.mkdir(parents=True, exist_ok=True)
         WEB.mkdir(parents=True, exist_ok=True)
         self.mutex = threading.RLock()
+        self.stall_protection = set()
         self.data = dict(updated_at=0, ok=False, sensors=[], zones=[], temperatures=[])
         self.fans = []
         self.zone_count = 0
@@ -169,7 +170,13 @@ class BMC:
 
     def min_display_duty(self, name):
         limit=self.pump_limit()
-        return math.ceil(20*100/limit) if limit and self.mapping.get(name)==self.mapping.get('CPU_FAN') else 20
+        pump_zone = limit and self.mapping.get(name) == self.mapping.get('CPU_FAN')
+        channel = 'CPU_FAN' if pump_zone else name
+        minimum = self.calibration.get(channel, {}).get('hardware_min', 20)
+        maximum = limit if pump_zone else 100
+        if type(minimum) is not int or not 1 <= minimum <= maximum:
+            raise ValueError('Invalid calibrated minimum duty for ' + channel)
+        return math.ceil(minimum * 100 / maximum)
 
     def hardware_curve(self, name, curve):
         limit=self.pump_limit()
@@ -202,10 +209,11 @@ class BMC:
             logging.warning('PUMP_LIMIT enforced: actual duty <= %s%%',limit)
         return zones
 
-    def collect(self):
+    def collect(self, rows=None):
         try:
             with self.locked():
-                rows={r[0].strip():r for r in csv.reader(self.ipmi('-c','sensor','list').splitlines()) if len(r)>=4}
+                if rows is None:
+                    rows={r[0].strip():r for r in csv.reader(self.ipmi('-c','sensor','list').splitlines()) if len(r)>=4}
                 if 'CPU_FAN' not in rows: raise RuntimeError('CPU_FAN missing from BMC response')
                 zones=self.enforce_fixed_outputs(self.enforce_pump_limit(self.zones()))
                 sensors=[]
@@ -217,6 +225,8 @@ class BMC:
                     if s['value'] is not None:self.known_live.add(name)
                     if s['level']=='unavailable' and name in self.known_live:
                         s.update(status='已连接传感器失去读数',level='critical')
+                    if rows is not None and name in getattr(self,'fast_values',{}):
+                        s.update(self.fast_values[name])
                     sensors.append(s)
                 temps=[parse_sensor(r) for r in rows.values() if r[2].strip()=='degrees C']
                 self.data=dict(updated_at=time.time(),ok=True,sensors=sensors,zones=zones,temperatures=temps,
@@ -280,6 +290,14 @@ class BMC:
         with os.fdopen(fd,'w') as f:f.write(page)
         os.chmod(tmp,0o644);os.replace(tmp,WEB/'index.html')
 
+    def loop_plateau(self, name, duty):
+        # Firmware independently follows the CPU envelope if host updates pause.
+        # The third point is where the CPU curve overtakes the host demand.
+        if not self.calibration.get(name, {}).get('shared_loop'):
+            return None
+        knee = max(40, min(74, round(40 + (duty - 9) * 35 / 91)))
+        return [(20, duty), (35, duty), (knee, duty), (75, 100), (100, 100)]
+
     def set_curve(self, name, curve):
         if not self.accepts_control(name):raise ValueError('该接口无独立、已确认的 BMC 控制区')
         if any(not math.isfinite(float(t)) or float(t)!=int(t) or not math.isfinite(float(v)) or float(v)!=int(v) for t,v in curve):
@@ -292,11 +310,14 @@ class BMC:
             raise ValueError(f'需要五个温度/占空比点，显示占空比范围 {minimum}–100%')
         if any(curve[i][0]>=curve[i+1][0] or curve[i][1]>curve[i+1][1] for i in range(4)):
             raise ValueError('温度必须递增，占空比不能随温度降低')
-        if curve[-2][0]>70 or curve[-2][1]!=100 or curve[-1]!=(100,100):
+        if curve != self.loop_plateau(name, curve[0][1]) and (curve[-2][0]>70 or curve[-2][1]!=100 or curve[-1]!=(100,100)):
             raise ValueError('保留 70°C 或更低温度的全速保护，以及 100°C→100% 终点')
         requested_curve=list(curve)
         curve=self.hardware_curve(name,curve)
         with self.locked():
+            if name in self.stall_protection:
+                requested_curve = [(t, 100) for t, _ in requested_curve]
+                curve = self.hardware_curve(name, requested_curve)
             before=self.zones();idx=self.mapping[name]
             if before[idx]['mode']==4 and before[idx]['curve']==curve:
                 self.managed[str(idx)]=dict(name=name,curve=curve,requested_curve=requested_curve,time=time.time())
@@ -330,7 +351,7 @@ class BMC:
         if not math.isfinite(float(duty)) or float(duty)!=int(duty) or not minimum<=int(duty)<=100:
             raise ValueError(f'支持的显示设定范围为整数 {minimum}–100%')
         duty=int(duty)
-        self.set_curve(name,[(20,duty),(45,duty),(65,duty),(70,100),(100,100)])
+        self.set_curve(name, self.loop_plateau(name, duty) or [(20,duty),(45,duty),(65,duty),(70,100),(100,100)])
 
     def reset(self,name):
         if name in self.fixed_outputs:
@@ -357,5 +378,30 @@ class BMC:
             self.data['zones']=after;self.data['managed']=dict(self.managed)
             self.publish()
 
+    def protect_loop_outputs(self):
+        sample = self.current()
+        if not sample['ok']:
+            return
+        rpm = {sensor['name']: sensor['value'] for sensor in sample['sensors']}
+        for name, required in [('CPU_FAN', ('CPU_FAN',)), ('CHA_FAN4', ('CHA_FAN4',))]:
+            if not self.can_control(name):
+                continue
+            if any((rpm.get(sensor) or 0) <= 0 for sensor in required):
+                if name not in self.stall_protection:
+                    logging.error('BMC_STALL %s lost feedback, holding calibrated full speed until adapter restart', name)
+                self.stall_protection.add(name)
+            if name in self.stall_protection:
+                maximum = self.hardware_curve(name, [(0, 100)])[0][1]
+                zone = sample['zones'][self.mapping[name]]
+                if zone['mode'] != 4 or any(d != maximum for _, d in zone['curve']):
+                    self.set_duty(name, 100)
+
     def loop(self):
-        while not self.stopping.wait(10):self.collect()
+        while not self.stopping.is_set():
+            try:
+                self.protect_loop_outputs()
+            except Exception:
+                logging.exception('BMC stall recovery failed, will retry')
+            if self.stopping.wait(10):
+                return
+            self.collect()

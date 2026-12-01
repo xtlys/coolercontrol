@@ -1,1 +1,1 @@
-{"CPU_FAN":{"hardware_max":80,"display_max":100,"hardware_min":20,"mapping":"linear"}}
+{"CPU_FAN": {"hardware_max": 80, "display_max": 100, "hardware_min": 20, "mapping": "linear", "shared_loop": true}, "CHA_FAN4": {"hardware_min": 9, "shared_loop": true}}

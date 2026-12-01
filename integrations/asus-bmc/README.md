@@ -17,8 +17,9 @@ Python BMC 适配器。它使用官方 device-service gRPC 协议，属于本机
 ## 当前行为
 
 - PUMP 对应 BMC `CPU_FAN`；显示占空比 × 0.8 后下发，最高实际 80%。
-- PUMP 当前恢复受限默认曲线：20°C→20%、45°C→40%、65°C→70%、
-  70°C→80%、100°C→80%（以上为实际下发值）。
+- CPU 封装温度与四张 GPU 的温度分别参与线性曲线。CPU 在 40–75°C、GPU 在 40–60°C 将需求从 9% 提升到 100%，两个输出各自取最大需求。
+- 水泵实际输出为 20–80%，散热风扇 COOLER_FAN 为 9–100%。BMC 同时保留 CPU 固件曲线。
+- 到期的转速读取优先执行。控制超时后，有效温度读数达到 CPU 76°C 或任一 GPU 65°C 才强制两路满速。低温故障由 18 秒 systemd 看门狗恢复，停转检测单独生效。
 - CHA_FAN2 是 12V 三针流量计，固定实际 100%，普通界面不能降低供电。
 - 隐藏 9 个无转速数据的通道，保留明确的 0 RPM 读数。
 - 监测 BMC 硬件告警、数据采集失败/过期及 CPU 高温。
@@ -27,7 +28,7 @@ Python BMC 适配器。它使用官方 device-service gRPC 协议，属于本机
 
 ## 恢复
 
-目标为同一台机器或完全相同的硬件/固件。先安装依赖：
+恢复目标为 blackwell0。本机通过 NVIDIA 驱动提供的 `nvidia-smi` 读取 GPU 温度，`src/loop-gpus.txt` 保存参与控制的四张卡的 UUID。先安装依赖：
 
 ```sh
 sudo install -m644 deployments/blackwell0/rootfs/usr/share/keyrings/coolercontrol-archive-keyring.gpg /usr/share/keyrings/
@@ -51,10 +52,10 @@ sudo bash integrations/asus-bmc/scripts/restore-blackwell0.sh --apply
 
 ```sh
 cd /opt/cc-bmc-adapter
-sudo python3 -m unittest -v test_core
+sudo python3 -m unittest -v test_core test_scheduler test_thermal_gate
 systemctl is-active cc-bmc-adapter coolercontrold
 ```
 
-17 项隔离测试已通过；以前在实机做过小幅曲线调整/恢复、告警触发/恢复验证。
+本次快照的 30 项隔离测试已通过；以前在实机做过小幅曲线调整/恢复、告警触发/恢复验证。
 固件原始离散位图保留，不为未知的厂商位强行解释含义。流量计脉冲沿用 RPM
 通道展示，未换算为 L/min。完整适配过程说明保留在 `src/README.md`。

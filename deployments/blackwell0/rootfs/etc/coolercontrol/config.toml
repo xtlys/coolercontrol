@@ -22,6 +22,10 @@ b5e070c7543701f36031879042195864e698111e5bd21aab1b76dffae68523b2 = "mlx5"
 19e098e312e1b1b39163a343ea22b6ea17f18ec1a803ffe0ce44f5bacd6076ee = "Custom Sensors"
 533c4e5f617d1d678d6399296bc3c7ada7678327e5ef36d103bb1df3288f5d03 = "nvme0"
 4deaa33881ee32a63bb334864f17af2ef353573cc3ec58d22275f55dd3c17037 = "ASUS BMC Fans"
+caeba65a1e7738ccea9d8f896502a3ffdda16b65b40a51db61fa2a43cdda64b8 = "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition"
+64b4fb1341fe9e73fc3c3d70fce448bf1e62cde68cb0cfdf20d7a99717a4f221 = "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition"
+5dea5031415cb1b053ff71a19a734be83dec5ae40a9d40d2754705e2f1857c26 = "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition"
+f36a721c486324373d19a8da8f415bb6db56b2a568ff519bc586a1a8aed8f0b7 = "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition"
 
 
 # Legacy690 Option for devices
@@ -50,6 +54,8 @@ b5e070c7543701f36031879042195864e698111e5bd21aab1b76dffae68523b2 = "mlx5"
 [device-settings]
 
 [device-settings.4deaa33881ee32a63bb334864f17af2ef353573cc3ec58d22275f55dd3c17037]
+fan1 = { profile_uid = "01f0fd00-c3fe-5c33-914e-093211f49391" }
+fan6 = { profile_uid = "41d0a74c-2175-5cbb-8160-31a540acac4d" }
 fan4 = { speed_fixed = 100 }
 
 
@@ -252,3 +258,66 @@ fan2 = { label = "CPU_OPT", disabled = true }
 # CoolerControl Device settings Example:
 # [settings.4b9cd1bc5fb2921253e6b7dd5b1b011086ea529d915a86b3560c236084452807]
 # disabled = true
+
+[[profiles]]
+uid = "3fc72c8d-0f04-56c6-8a9e-9fa8fc63881a"
+name = "Loop CPU package"
+function_uid = "0"
+p_type = "Graph"
+speed_profile = [[40, 9], [75, 100]]
+temp_source = { temp_name = "temp1", device_uid = "e8fb2f57ae78c473b70faaa34e15425b37f77f3db9e730926fe84d4139892293" }
+
+[[profiles]]
+uid = "d5a0442d-cc08-5aff-810b-033ae452a14e"
+name = "Loop GPU 5dea5031"
+function_uid = "0"
+p_type = "Graph"
+speed_profile = [[40, 9], [60, 100]]
+temp_source = { temp_name = "GPU Temp", device_uid = "5dea5031415cb1b053ff71a19a734be83dec5ae40a9d40d2754705e2f1857c26" }
+
+[[profiles]]
+uid = "41558e8d-dd4f-5a84-890c-0e0fe25bd6ad"
+name = "Loop GPU 64b4fb13"
+function_uid = "0"
+p_type = "Graph"
+speed_profile = [[40, 9], [60, 100]]
+temp_source = { temp_name = "GPU Temp", device_uid = "64b4fb1341fe9e73fc3c3d70fce448bf1e62cde68cb0cfdf20d7a99717a4f221" }
+
+[[profiles]]
+uid = "17826108-b93b-5544-9126-d60e02483a8f"
+name = "Loop GPU caeba65a"
+function_uid = "0"
+p_type = "Graph"
+speed_profile = [[40, 9], [60, 100]]
+temp_source = { temp_name = "GPU Temp", device_uid = "caeba65a1e7738ccea9d8f896502a3ffdda16b65b40a51db61fa2a43cdda64b8" }
+
+[[profiles]]
+uid = "fc600aec-a106-5442-b37a-acac35259e9f"
+name = "Loop GPU f36a721c"
+function_uid = "0"
+p_type = "Graph"
+speed_profile = [[40, 9], [60, 100]]
+temp_source = { temp_name = "GPU Temp", device_uid = "f36a721c486324373d19a8da8f415bb6db56b2a568ff519bc586a1a8aed8f0b7" }
+
+[[profiles]]
+uid = "0a510f36-faee-57c2-9243-9f90571a669e"
+name = "PUMP minimum"
+function_uid = "0"
+p_type = "Fixed"
+speed_fixed = 25
+
+[[profiles]]
+uid = "01f0fd00-c3fe-5c33-914e-093211f49391"
+name = "Shared loop max - PUMP"
+function_uid = "0"
+p_type = "Mix"
+mix_function_type = "Max"
+member_profile_uids = ["3fc72c8d-0f04-56c6-8a9e-9fa8fc63881a", "d5a0442d-cc08-5aff-810b-033ae452a14e", "41558e8d-dd4f-5a84-890c-0e0fe25bd6ad", "17826108-b93b-5544-9126-d60e02483a8f", "fc600aec-a106-5442-b37a-acac35259e9f", "0a510f36-faee-57c2-9243-9f90571a669e"]
+
+[[profiles]]
+uid = "41d0a74c-2175-5cbb-8160-31a540acac4d"
+name = "Shared loop max - COOLER_FAN"
+function_uid = "0"
+p_type = "Mix"
+mix_function_type = "Max"
+member_profile_uids = ["3fc72c8d-0f04-56c6-8a9e-9fa8fc63881a", "d5a0442d-cc08-5aff-810b-033ae452a14e", "41558e8d-dd4f-5a84-890c-0e0fe25bd6ad", "17826108-b93b-5544-9126-d60e02483a8f", "fc600aec-a106-5442-b37a-acac35259e9f"]

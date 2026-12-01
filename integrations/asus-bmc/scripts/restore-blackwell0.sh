@@ -29,10 +29,11 @@ fi
 [[ $EUID == 0 ]] || { echo '--apply requires root' >&2; exit 1; }
 command -v coolercontrold >/dev/null
 command -v ipmitool >/dev/null
+command -v nvidia-smi >/dev/null
 python3 -c 'import grpc, google.protobuf'
 backup="/opt/coolercontrol-restore-backup-$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$backup"
-for p in /opt/cc-bmc-adapter /etc/coolercontrol /var/lib/coolercontrol/bmc-adapter /var/lib/coolercontrol/plugins/custom-device /etc/systemd/system/cc-bmc-adapter.service /etc/systemd/system/coolercontrold.service.d; do
+for p in /opt/cc-bmc-adapter /etc/coolercontrol /var/lib/coolercontrol/bmc-adapter /var/lib/coolercontrol/plugins/custom-device /etc/systemd/system/cc-bmc-adapter.service /etc/systemd/system/cc-bmc-adapter.service.d /etc/systemd/system/coolercontrold.service.d; do
   if [[ -e $p ]]; then cp -a --parents "$p" "$backup"; fi
 done
 chmod 700 "$backup"

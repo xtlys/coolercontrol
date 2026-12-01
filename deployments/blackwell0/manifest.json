@@ -1,5 +1,5 @@
 {
-  "snapshot_utc": "2026-12-01T08:56:45.583459+00:00",
+  "snapshot_utc": "2026-12-01T12:11:59.669506+00:00",
   "machine": "blackwell0",
   "ubuntu": "26.04.1 LTS",
   "upstream_url": "https://gitlab.com/coolercontrol/coolercontrol.git",
@@ -28,12 +28,12 @@
     {
       "repo_path": "integrations/asus-bmc/src/adapter.py",
       "installed_path": "/opt/cc-bmc-adapter/adapter.py",
-      "sha256": "85e7a9104d182737b29979d7df6f93655a5cbd999eacfde9aaf1a3eb5b281a5a"
+      "sha256": "9a88ab8505d993470361ec2d1f7bf68208b00e0aeedd1b923b554fd16b940180"
     },
     {
       "repo_path": "integrations/asus-bmc/src/bmc_core.py",
       "installed_path": "/opt/cc-bmc-adapter/bmc_core.py",
-      "sha256": "6653f8207793e560a199b7e68d539d01317145594135b57c50eeac6dae4315b2"
+      "sha256": "a5d92f279aab44e5a34a0a59b658529bd0b48234771b7b91ac2954f353071ea7"
     },
     {
       "repo_path": "integrations/asus-bmc/src/coolercontrol/device_service/v1/custom_function_one_pb2.py",
@@ -293,12 +293,12 @@
     {
       "repo_path": "deployments/blackwell0/rootfs/etc/coolercontrol/config-ui.json",
       "installed_path": "/etc/coolercontrol/config-ui.json",
-      "sha256": "af11ab1bb33fce10a1d1dbf8afa5daaa3ed934e75b48520c507e87d05e030260"
+      "sha256": "6d58e2d3b81ca0256872e04b57d71891ac42c0bed76da1af5645d46c6d6a3d0b"
     },
     {
       "repo_path": "deployments/blackwell0/rootfs/etc/coolercontrol/config.toml",
       "installed_path": "/etc/coolercontrol/config.toml",
-      "sha256": "d17fc39d0d15654acdf6d524f663aaab40988d84384ac0375ac3cae84d5f4e38"
+      "sha256": "a7c26b99dd7a1724a3e666845d4da426959636516097a4f7d89142e087a56fb3"
     },
     {
       "repo_path": "deployments/blackwell0/rootfs/etc/coolercontrol/modes.json",
@@ -333,7 +333,7 @@
     {
       "repo_path": "deployments/blackwell0/rootfs/var/lib/coolercontrol/bmc-adapter/calibration.json",
       "installed_path": "/var/lib/coolercontrol/bmc-adapter/calibration.json",
-      "sha256": "ec14049890a1e3a1181f24d7e92d7faa27699c24039256b5bc93b5b0ea7f0545"
+      "sha256": "2df7eb734a426455e3c1b49f8a0a4d7e8fb9d31c4596a8f310f17d5956460f7a"
     },
     {
       "repo_path": "deployments/blackwell0/rootfs/var/lib/coolercontrol/bmc-adapter/fixed-outputs.json",
@@ -348,7 +348,7 @@
     {
       "repo_path": "deployments/blackwell0/rootfs/var/lib/coolercontrol/bmc-adapter/managed.json",
       "installed_path": "/var/lib/coolercontrol/bmc-adapter/managed.json",
-      "sha256": "b43977e936087cabb3ef9e6996362104f2c56fe7e3af2dc1d51752f7577ea4ca"
+      "sha256": "8bbdcfb5f2630ff6f199316747001d9d2d0e7e3fbdcc688f864471d5db0d199b"
     },
     {
       "repo_path": "deployments/blackwell0/rootfs/var/lib/coolercontrol/bmc-adapter/visibility.json",
@@ -359,6 +359,31 @@
       "repo_path": "deployments/blackwell0/rootfs/var/lib/coolercontrol/plugins/custom-device/manifest.toml",
       "installed_path": "/var/lib/coolercontrol/plugins/custom-device/manifest.toml",
       "sha256": "2ad645bbb7ac16ddac18c4a95cb499619065b5759230299c7f89c47ac6d2cd9d"
+    },
+    {
+      "repo_path": "deployments/blackwell0/rootfs/etc/systemd/system/cc-bmc-adapter.service.d/watchdog.conf",
+      "installed_path": "/etc/systemd/system/cc-bmc-adapter.service.d/watchdog.conf",
+      "sha256": "b325b518e8ea8e0b6506e71aca021e92296e279cc6f2d94533d9b9c665247c88"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/cooling_runtime.py",
+      "installed_path": "/opt/cc-bmc-adapter/cooling_runtime.py",
+      "sha256": "7b463655a6e348f0810cacb8f3d2584bcc606b1a5fd40132eaae4aaccbdf6da3"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/loop-gpus.txt",
+      "installed_path": "/opt/cc-bmc-adapter/loop-gpus.txt",
+      "sha256": "b30e8ebec29bc50ae465742cce84473b630db42ae0d776cb3d86b205ef8f4ced"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/test_scheduler.py",
+      "installed_path": "/opt/cc-bmc-adapter/test_scheduler.py",
+      "sha256": "42981969ffc3750a068c9b290f392e6b43d2123a516caf41f9192deba2f42c5d"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/test_thermal_gate.py",
+      "installed_path": "/opt/cc-bmc-adapter/test_thermal_gate.py",
+      "sha256": "00860bc1508817f744c9a8c0f471d9feea3b6decb607cfa814fa3cf01a0733c8"
     }
   ]
 }

@@ -10,7 +10,7 @@ import threading
 import time
 from pathlib import Path
 import grpc
-from bmc_core import BMC
+from cooling_runtime import CoolingRuntime, SDR, Superseded
 from coolercontrol.device_service.v1 import device_service_pb2_grpc as service
 from coolercontrol.device_service.v1 import health_pb2, list_devices_pb2, status_pb2
 from coolercontrol.device_service.v1 import initialize_device_pb2, shutdown_pb2
@@ -43,6 +43,7 @@ class Adapter(service.DeviceServiceServicer):
 
     def Status(self,request,context):
         if request.device_id!='asus-bmc-fans':context.abort(grpc.StatusCode.NOT_FOUND,'Unknown device')
+        self.bmc.last_client=time.monotonic()
         d=self.bmc.current();result=[]
         for s in d['sensors']:
             metric=metrics.Status.FanSpeed()
@@ -54,7 +55,7 @@ class Adapter(service.DeviceServiceServicer):
                     metric.duty=duties[0]
             result.append(metrics.Status(id=s['id'],speed=metric))
         result.append(metrics.Status(id='bmc_health',speed=metrics.Status.FanSpeed(duty=100 if d['ok'] else 0)))
-        active=any(s['level'] in ('warning','critical') for s in d['sensors'])
+        active=d.get('control_fault',False) or d.get('control_failsafe',False) or any(s['level'] in ('warning','critical') for s in d['sensors'])
         result.append(metrics.Status(id='bmc_alarm',speed=metrics.Status.FanSpeed(duty=100 if active else 0)))
         for s in d['temperatures']:
             if s['name']=='CPU Package Temp' and d['ok'] and s['value'] is not None:result.append(metrics.Status(id='bmc_cpu_temp',temp=s['value']))
@@ -71,7 +72,8 @@ class Adapter(service.DeviceServiceServicer):
 
     def FixedDuty(self,request,context):
         name=self.channel(request,context)
-        try:self.bmc.set_duty(name,request.duty)
+        try:self.bmc.control(name,'set_duty',request.duty,context.is_active)
+        except Superseded as e:context.abort(grpc.StatusCode.ABORTED,str(e))
         except ValueError as e:context.abort(grpc.StatusCode.INVALID_ARGUMENT,str(e))
         except Exception as e:
             logging.exception('Control rejected');context.abort(grpc.StatusCode.INTERNAL,str(e))
@@ -79,7 +81,8 @@ class Adapter(service.DeviceServiceServicer):
 
     def ResetChannel(self,request,context):
         name=self.channel(request,context)
-        try:self.bmc.reset(name)
+        try:self.bmc.control(name,'reset',None,context.is_active)
+        except Superseded as e:context.abort(grpc.StatusCode.ABORTED,str(e))
         except Exception as e:context.abort(grpc.StatusCode.INTERNAL,str(e))
         return reset_channel_pb2.ResetChannelResponse()
 
@@ -87,7 +90,8 @@ class Adapter(service.DeviceServiceServicer):
         name=self.channel(request,context)
         if request.HasField('temp_source_id') and request.temp_source_id not in ('','bmc_cpu_temp'):
             context.abort(grpc.StatusCode.INVALID_ARGUMENT,'固件曲线只接受 BMC CPU 温度；其他温源请使用软件曲线')
-        try:self.bmc.set_curve(name,[(p.temp,p.duty) for p in request.speed_profile])
+        try:self.bmc.control(name,'set_curve',[(p.temp,p.duty) for p in request.speed_profile],context.is_active)
+        except Superseded as e:context.abort(grpc.StatusCode.ABORTED,str(e))
         except ValueError as e:context.abort(grpc.StatusCode.INVALID_ARGUMENT,str(e))
         except Exception as e:context.abort(grpc.StatusCode.INTERNAL,str(e))
         return speed_profile_pb2.SpeedProfileResponse()
@@ -102,7 +106,10 @@ class Adapter(service.DeviceServiceServicer):
 
 def main():
     logging.basicConfig(level=logging.INFO,format='%(asctime)s %(levelname)s %(message)s')
-    b=BMC();b.discover();b.collect()
+    b=CoolingRuntime();b.discover();b.collect()
+    b.ipmi('sdr','dump',str(SDR))
+    b.initialize_loop_health()
+    b.last_scan=b.last_client=time.monotonic()
     if not b.data['ok']:raise RuntimeError('Initial BMC collection failed')
     server=grpc.server(concurrent.futures.ThreadPoolExecutor(max_workers=4))
     service.add_DeviceServiceServicer_to_server(Adapter(b),server)
