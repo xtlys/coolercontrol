@@ -53,3 +53,20 @@ SPDX-License-Identifier = "GPL-3.0-or-later"
 path = ["integrations/asus-bmc/proto/**", "integrations/asus-bmc/src/coolercontrol/**"]
 SPDX-FileCopyrightText = "2021 Guy Boldon and contributors"
 SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# blackwell0 GDDR7 collector and native GPU integration.
+[[annotations]]
+path = ["integrations/nvidia-vram/**"]
+SPDX-FileCopyrightText = "2026 xtlys"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+[[annotations]]
+path = ["integrations/nvidia-vram/coolercontrol/**"]
+SPDX-FileCopyrightText = "2021 Guy Boldon and contributors"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+[[annotations]]
+path = ["integrations/nvidia-vram/vram-reader.c", "integrations/nvidia-vram/LICENSE.upstream"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 Philip Langdale", "2026 xtlys"]
+SPDX-License-Identifier = "MIT"

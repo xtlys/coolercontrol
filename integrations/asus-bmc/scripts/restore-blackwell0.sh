@@ -4,6 +4,7 @@
 set -euo pipefail
 repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../.." && pwd)
 src="$repo/integrations/asus-bmc/src"
+vram="$repo/integrations/nvidia-vram"
 rootfs="$repo/deployments/blackwell0/rootfs"
 case "${1:---dry-run}" in
   --dry-run) ;;
@@ -21,24 +22,41 @@ for entry in m['files']:
         raise SystemExit('Checksum mismatch: '+entry['repo_path'])
 print('Validated',len(m['files']),'source/configuration files')
 PY
-printf 'Source: %s\nDestination: /opt/cc-bmc-adapter and captured /etc, /var/lib paths\n' "$repo"
+printf 'Source: %s\nDestination: BMC + VRAM collectors, native daemon and captured /etc, /var/lib paths\n' "$repo"
 if [[ ${1:---dry-run} != --apply ]]; then
-  echo 'Preview only. Re-run as root with --apply to restore.'
+  echo 'Preview only. Build the native daemon, then set COOLERCONTROL_DAEMON_BINARY and use --apply.'
   exit 0
 fi
 [[ $EUID == 0 ]] || { echo '--apply requires root' >&2; exit 1; }
-command -v coolercontrold >/dev/null
+binary=${COOLERCONTROL_DAEMON_BINARY:-}
+[[ -n $binary && -f $binary && -x $binary ]] || {
+  echo 'Set COOLERCONTROL_DAEMON_BINARY to the executable built from this repository.' >&2
+  exit 1
+}
+"$binary" --version
+command -v cc >/dev/null
 command -v ipmitool >/dev/null
 command -v nvidia-smi >/dev/null
 python3 -c 'import grpc, google.protobuf'
+staging=$(mktemp -d)
+trap 'rm -rf "$staging"' EXIT
+cc -std=gnu11 -O2 -Wall -Wextra -Werror "$vram/vram-reader.c" -o "$staging/vram-reader"
 backup="/opt/coolercontrol-restore-backup-$(date +%Y%m%d-%H%M%S)"
-mkdir -p "$backup"
-for p in /opt/cc-bmc-adapter /etc/coolercontrol /var/lib/coolercontrol/bmc-adapter /var/lib/coolercontrol/plugins/custom-device /etc/systemd/system/cc-bmc-adapter.service /etc/systemd/system/cc-bmc-adapter.service.d /etc/systemd/system/coolercontrold.service.d; do
+install -d -m700 "$backup"
+for p in /opt/cc-bmc-adapter /opt/cc-nvidia-vram /opt/coolercontrol-native-vram /etc/coolercontrol /var/lib/coolercontrol/bmc-adapter /var/lib/coolercontrol/plugins/custom-device /var/lib/coolercontrol/plugins/nvidia-vram /etc/systemd/system/cc-nvidia-vram.service /etc/systemd/system/cc-bmc-adapter.service /etc/systemd/system/cc-bmc-adapter.service.d /etc/systemd/system/coolercontrold.service.d; do
   if [[ -e $p ]]; then cp -a --parents "$p" "$backup"; fi
 done
 chmod 700 "$backup"
 systemctl stop coolercontrold.service 2>/dev/null || true
 systemctl stop cc-bmc-adapter.service 2>/dev/null || true
+systemctl stop cc-nvidia-vram.service 2>/dev/null || true
+install -d -m755 /opt/cc-nvidia-vram /opt/coolercontrol-native-vram/bin
+cp -a "$vram/." /opt/cc-nvidia-vram/
+install -m755 "$staging/vram-reader" /opt/cc-nvidia-vram/vram-reader
+install -m755 "$binary" /opt/coolercontrol-native-vram/bin/coolercontrold
+if [[ -d /var/lib/coolercontrol/plugins/nvidia-vram ]]; then
+  mv /var/lib/coolercontrol/plugins/nvidia-vram "$backup/disabled-nvidia-vram-plugin"
+fi
 install -d -m755 /opt/cc-bmc-adapter
 cp -a "$src/." /opt/cc-bmc-adapter/
 chmod 755 /opt/cc-bmc-adapter/run
@@ -57,11 +75,11 @@ for source in sorted(root.rglob('*')):
     os.chmod(target,source.stat().st_mode & 0o777)
     os.chown(target,0,0)
 PYRESTORE
-chown -R root:root /opt/cc-bmc-adapter
+chown -R root:root /opt/cc-bmc-adapter /opt/cc-nvidia-vram /opt/coolercontrol-native-vram
 chmod 700 /var/lib/coolercontrol/bmc-adapter
 chmod 600 /var/lib/coolercontrol/bmc-adapter/*.json
 systemctl daemon-reload
-systemctl enable --now cc-bmc-adapter.service
+systemctl enable --now cc-bmc-adapter.service cc-nvidia-vram.service
 systemctl enable --now coolercontrold.service
-systemctl is-active cc-bmc-adapter.service coolercontrold.service
+systemctl is-active cc-bmc-adapter.service cc-nvidia-vram.service coolercontrold.service
 printf 'Restore complete. Previous files: %s\n' "$backup"

@@ -11,3 +11,5 @@ mod nvapi_io;
 mod nvidia;
 pub mod nvml_io;
 mod rebuild_preflight;
+
+mod vram_snapshot;

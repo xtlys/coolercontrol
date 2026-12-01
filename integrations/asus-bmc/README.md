@@ -37,11 +37,12 @@ sudo apt-get update
 sudo apt-get install coolercontrold=5.1.2 ipmitool python3-grpcio python3-protobuf
 ```
 
-检查恢复计划，然后显式应用：
+先按 [显存集成说明](../nvidia-vram/README.md) 构建本仓库的守护进程。检查恢复计划，然后显式应用：
 
 ```sh
 bash integrations/asus-bmc/scripts/restore-blackwell0.sh
-sudo bash integrations/asus-bmc/scripts/restore-blackwell0.sh --apply
+sudo env COOLERCONTROL_DAEMON_BINARY="$PWD/coolercontrold/target/release/coolercontrold" \
+  bash integrations/asus-bmc/scripts/restore-blackwell0.sh --apply
 ```
 
 该脚本在覆盖前将现有代码、配置备份到 `/opt/coolercontrol-restore-backup-*`。

@@ -1,4 +1,4 @@
-> **blackwell0 部署备份**：本仓库基于 CoolerControl 5.1.2；本机 BMC 适配代码、配置及恢复说明见 [integrations/asus-bmc](integrations/asus-bmc/README.md)。
+> **blackwell0 部署备份**：本仓库基于 CoolerControl 5.1.2；本机 BMC 适配代码、配置及恢复说明见 [integrations/asus-bmc](integrations/asus-bmc/README.md)；显存采集和原生 GPU 分组接入见 [integrations/nvidia-vram](integrations/nvidia-vram/README.md)。
 
 <!-- trunk-ignore(markdownlint/MD041): First line should be heading -->
 <div align="center">

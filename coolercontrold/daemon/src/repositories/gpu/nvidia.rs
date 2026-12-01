@@ -13,15 +13,15 @@ use std::time::Duration;
 
 use crate::repositories::utils::find_xauthority_path;
 use crate::rt;
-use anyhow::{anyhow, Context, Result};
+use anyhow::{Context, Result, anyhow};
 use futures_util::future::join_all;
 use log::{debug, error, info, trace, warn};
+use nvml_wrapper::Nvml;
 use nvml_wrapper::enum_wrappers::device::{Clock, TemperatureSensor};
 use nvml_wrapper::enums::device::{DeviceArchitecture, SampleValue};
 use nvml_wrapper::error::NvmlError;
 use nvml_wrapper::structs::device::FieldId;
 use nvml_wrapper::sys_exports::field_id;
-use nvml_wrapper::Nvml;
 use regex::Regex;
 use serde::{Deserialize, Serialize};
 use std::time::Instant;
@@ -41,6 +41,7 @@ use crate::repositories::gpu::gpu_repo::{
 };
 use crate::repositories::gpu::nvapi_io::{self, NvApiIo};
 use crate::repositories::gpu::nvml_io::{self, NvmlIo};
+use crate::repositories::gpu::vram_snapshot;
 use crate::repositories::hwmon::device_io;
 use crate::repositories::repository::DeviceLock;
 use crate::repositories::taken_channels::TakenChannels;
@@ -211,9 +212,7 @@ impl GpuNVidia {
             };
             trace!(
                 "Device: {} status updated: {:?} {:?}",
-                nv_status.name,
-                nv_status.temps,
-                nv_status.channels
+                nv_status.name, nv_status.temps, nv_status.channels
             );
             let mut device = nv_device_lock.borrow_mut();
             device
@@ -491,18 +490,33 @@ impl GpuNVidia {
             }
             let mem_temp_name = GPU_TEMP_MEMORY_NAME.to_string();
             if disabled_channels.contains(&mem_temp_name).not() {
-                if let Some(mem_temp) = readings.memory_temperature_celsius {
+                if readings.memory_temperature_celsius.is_some()
+                    || readings
+                        .pci_bus_id
+                        .as_deref()
+                        .is_some_and(vram_snapshot::configured)
+                {
                     temp_infos.insert(
                         mem_temp_name.clone(),
                         TempInfo {
-                            label: mem_temp_name.clone(),
+                            label: if readings
+                                .pci_bus_id
+                                .as_deref()
+                                .is_some_and(vram_snapshot::configured)
+                            {
+                                "显存最高温度（32 颗粒）".to_string()
+                            } else {
+                                mem_temp_name.clone()
+                            },
                             number: 2,
                         },
                     );
-                    temp_status.push(TempStatus {
-                        name: mem_temp_name.clone(),
-                        temp: mem_temp,
-                    });
+                    if let Some(mem_temp) = readings.memory_temperature_celsius {
+                        temp_status.push(TempStatus {
+                            name: mem_temp_name.clone(),
+                            temp: mem_temp,
+                        });
+                    }
                     nvidia_temp_infos.push(mem_temp_name);
                 }
             }
@@ -739,6 +753,11 @@ impl GpuNVidia {
 
     #[allow(clippy::cast_precision_loss)]
     fn get_memory_temp(nvml_device: &nvml_wrapper::Device) -> Option<Temp> {
+        if let Ok(info) = nvml_device.pci_info() {
+            if vram_snapshot::configured(&info.bus_id) {
+                return vram_snapshot::temperature(&info.bus_id);
+            }
+        }
         let field_values = nvml_device
             .field_values_for(&[FieldId(field_id::NVML_FI_DEV_MEMORY_TEMP)])
             .ok()?; // If not supported, will return here
@@ -3068,10 +3087,12 @@ mod tests {
         assert!(needs_hotspot_register(Ok(DeviceArchitecture::Ada)).not());
         assert!(needs_hotspot_register(Ok(DeviceArchitecture::Hopper)).not());
         assert!(needs_hotspot_register(Ok(DeviceArchitecture::Kepler)).not());
-        assert!(needs_hotspot_register(Err(NvmlError::UnexpectedVariant(
-            DeviceArchitecture::Blackwell.as_c() - 1
-        )))
-        .not());
+        assert!(
+            needs_hotspot_register(Err(NvmlError::UnexpectedVariant(
+                DeviceArchitecture::Blackwell.as_c() - 1
+            )))
+            .not()
+        );
         assert!(needs_hotspot_register(Err(NvmlError::NotSupported)).not());
     }
 

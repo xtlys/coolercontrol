@@ -26,6 +26,10 @@ caeba65a1e7738ccea9d8f896502a3ffdda16b65b40a51db61fa2a43cdda64b8 = "NVIDIA RTX P
 64b4fb1341fe9e73fc3c3d70fce448bf1e62cde68cb0cfdf20d7a99717a4f221 = "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition"
 5dea5031415cb1b053ff71a19a734be83dec5ae40a9d40d2754705e2f1857c26 = "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition"
 f36a721c486324373d19a8da8f415bb6db56b2a568ff519bc586a1a8aed8f0b7 = "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition"
+067841681a06662a9130b3a8c0686a1e3864b52510ee6a8471e86685c1cb4548 = "GPU 1 显存 · 0000:8e:00.0"
+dbba109c478454bd1ece0ec4df1f7357f54393f58845f985eef3e7e47e310776 = "GPU 0 显存 · 0000:62:00.0"
+eef84b0ee9c5fdb69fd002fcd48cafffae37005437dabe4b7393470e8f2beeae = "GPU 2 显存 · 0000:ba:00.0"
+fcba0ca086be0854882b6e071db6e16b945d7439cab7ed71d95809643261c560 = "GPU 3 显存 · 0000:e6:00.0"
 
 
 # Legacy690 Option for devices
