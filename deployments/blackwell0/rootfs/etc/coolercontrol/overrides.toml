@@ -1,0 +1,13 @@
+# CoolerControl display-name overrides.
+# Managed by coolercontrold: comments are not preserved on rewrite.
+# Hand edits are applied at the next daemon startup.
+
+[devices.4deaa33881ee32a63bb334864f17af2ef353573cc3ec58d22275f55dd3c17037]
+device_name = "ASUS Pro WS W890E-SAGE SE / BMC 2.01"
+
+[devices.4deaa33881ee32a63bb334864f17af2ef353573cc3ec58d22275f55dd3c17037.channels]
+fan1 = { channel_label = "CPU_FAN", label = "PUMP" }
+fan3 = { channel_label = "CHA_FAN1", label = "REAR_FAN" }
+fan4 = { channel_label = "CHA_FAN2", label = "FLOW_METER" }
+fan5 = { channel_label = "CHA_FAN3", label = "FRONT_FAN" }
+fan6 = { channel_label = "CHA_FAN4", label = "COOLER_FAN" }

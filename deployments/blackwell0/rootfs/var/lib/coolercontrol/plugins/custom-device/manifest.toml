@@ -1,0 +1,6 @@
+id = "custom-device"
+type = "device"
+version = "1.1.1-bmc"
+url = "https://gitlab.com/coolercontrol/cc-plugins"
+description = "ASUS BMC：风扇、共享控制模式、回读验证与告警"
+address = "/tmp/custom-device.sock"

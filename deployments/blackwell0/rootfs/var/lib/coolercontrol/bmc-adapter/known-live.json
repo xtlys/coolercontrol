@@ -1,0 +1,11 @@
+[
+  "CHA_FAN1",
+  "CHA_FAN2",
+  "CHA_FAN3",
+  "CHA_FAN4",
+  "CPU_FAN",
+  "M.2_FAN",
+  "USB4_FAN",
+  "VRME_HS_FAN",
+  "VRMW_HS_FAN"
+]

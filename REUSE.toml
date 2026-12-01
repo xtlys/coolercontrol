@@ -42,3 +42,14 @@ SPDX-License-Identifier = "OFL-1.1"
 path = "packaging/metadata/org.coolercontrol.CoolerControl.metainfo.xml"
 SPDX-FileCopyrightText = "2021 Guy Boldon and contributors"
 SPDX-License-Identifier = "CC0-1.0"
+
+# Local blackwell0 deployment additions; captured source remains byte-identical.
+[[annotations]]
+path = ["integrations/asus-bmc/**", "deployments/blackwell0/**"]
+SPDX-FileCopyrightText = "2026 xtlys"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+[[annotations]]
+path = ["integrations/asus-bmc/proto/**", "integrations/asus-bmc/src/coolercontrol/**"]
+SPDX-FileCopyrightText = "2021 Guy Boldon and contributors"
+SPDX-License-Identifier = "GPL-3.0-or-later"

@@ -1,0 +1,18 @@
+[Unit]
+Description=ASUS BMC fan monitoring and verified control adapter
+After=systemd-modules-load.service
+Before=coolercontrold.service
+[Service]
+Type=notify
+ExecStart=/opt/cc-bmc-adapter/run
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=90
+TimeoutStopSec=15
+NoNewPrivileges=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/coolercontrol /run/lock /tmp
+PrivateTmp=false
+[Install]
+WantedBy=multi-user.target

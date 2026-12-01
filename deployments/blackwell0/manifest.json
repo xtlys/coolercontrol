@@ -1,0 +1,364 @@
+{
+  "snapshot_utc": "2026-12-01T08:56:45.583459+00:00",
+  "machine": "blackwell0",
+  "ubuntu": "26.04.1 LTS",
+  "upstream_url": "https://gitlab.com/coolercontrol/coolercontrol.git",
+  "upstream_tag": "5.1.2",
+  "upstream_commit": "b4ba6db3e0b87dc4835492a2bada87b2b8163743",
+  "custom_device_proto_commit": "86927da3942be9241172724e02c58ab623df0e98",
+  "packages": {
+    "coolercontrold": "5.1.2",
+    "python3-grpcio": "1.51.1-8ubuntu1",
+    "python3-protobuf": "3.21.12-15ubuntu1.1"
+  },
+  "excluded": [
+    "password hashes",
+    "TLS private keys",
+    "login sessions",
+    "access tokens",
+    "transient sensor caches",
+    "__pycache__"
+  ],
+  "files": [
+    {
+      "repo_path": "integrations/asus-bmc/src/README.md",
+      "installed_path": "/opt/cc-bmc-adapter/README.md",
+      "sha256": "a1b7fffe609807837f59d54e640a97fdab06af84168351aee5b3bf4f2a56e5ed"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/adapter.py",
+      "installed_path": "/opt/cc-bmc-adapter/adapter.py",
+      "sha256": "85e7a9104d182737b29979d7df6f93655a5cbd999eacfde9aaf1a3eb5b281a5a"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/bmc_core.py",
+      "installed_path": "/opt/cc-bmc-adapter/bmc_core.py",
+      "sha256": "6653f8207793e560a199b7e68d539d01317145594135b57c50eeac6dae4315b2"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/device_service/v1/custom_function_one_pb2.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/device_service/v1/custom_function_one_pb2.py",
+      "sha256": "f603547d26380995b0d79d051d3cbfe54061d0ab07cbdf956a8e23a778280100"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/device_service/v1/custom_function_one_pb2_grpc.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/device_service/v1/custom_function_one_pb2_grpc.py",
+      "sha256": "b3d2afbd3286a8e6c5c4e04bcfa92d44ada0e1cf322e2397b7ba7633bd5e8133"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/device_service/v1/device_service_pb2.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/device_service/v1/device_service_pb2.py",
+      "sha256": "33cdbd8d2b20548137456b803b34c62857ee2c9e3a51319f97b515537e7edce9"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/device_service/v1/device_service_pb2_grpc.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/device_service/v1/device_service_pb2_grpc.py",
+      "sha256": "ef316c872df46d79640bd77586ad37a4070725c665bb8cb9ea27e83d2726236b"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/device_service/v1/enable_manual_fan_control_pb2.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/device_service/v1/enable_manual_fan_control_pb2.py",
+      "sha256": "04cf097491b1d6c65714ed8fd511611119c3032c3851ac6291a45582d25f794f"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/device_service/v1/enable_manual_fan_control_pb2_grpc.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/device_service/v1/enable_manual_fan_control_pb2_grpc.py",
+      "sha256": "b3d2afbd3286a8e6c5c4e04bcfa92d44ada0e1cf322e2397b7ba7633bd5e8133"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/device_service/v1/fixed_duty_pb2.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/device_service/v1/fixed_duty_pb2.py",
+      "sha256": "6af55e7a1081000a7b6349e6897f24413e6ef9dc2f05724c58234924d0879560"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/device_service/v1/fixed_duty_pb2_grpc.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/device_service/v1/fixed_duty_pb2_grpc.py",
+      "sha256": "b3d2afbd3286a8e6c5c4e04bcfa92d44ada0e1cf322e2397b7ba7633bd5e8133"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/device_service/v1/health_pb2.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/device_service/v1/health_pb2.py",
+      "sha256": "2b5dbe7d399faefdf0c69457cf2ba0225028a80db4d21a2da51786b7277ced41"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/device_service/v1/health_pb2_grpc.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/device_service/v1/health_pb2_grpc.py",
+      "sha256": "b3d2afbd3286a8e6c5c4e04bcfa92d44ada0e1cf322e2397b7ba7633bd5e8133"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/device_service/v1/initialize_device_pb2.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/device_service/v1/initialize_device_pb2.py",
+      "sha256": "a97fe7e5368279808d06a73938dc1a7646ee6540dc6de2074c892c0a92cc584e"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/device_service/v1/initialize_device_pb2_grpc.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/device_service/v1/initialize_device_pb2_grpc.py",
+      "sha256": "b3d2afbd3286a8e6c5c4e04bcfa92d44ada0e1cf322e2397b7ba7633bd5e8133"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/device_service/v1/lcd_pb2.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/device_service/v1/lcd_pb2.py",
+      "sha256": "402ce6b481db2d44d87d477f93fe11ab481232f87eba40d0ec870c4a33115710"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/device_service/v1/lcd_pb2_grpc.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/device_service/v1/lcd_pb2_grpc.py",
+      "sha256": "b3d2afbd3286a8e6c5c4e04bcfa92d44ada0e1cf322e2397b7ba7633bd5e8133"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/device_service/v1/lighting_pb2.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/device_service/v1/lighting_pb2.py",
+      "sha256": "9550f45d1902d6e89a05004dba6ab9efe181763d976f1459afcf8c3a4ac2f893"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/device_service/v1/lighting_pb2_grpc.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/device_service/v1/lighting_pb2_grpc.py",
+      "sha256": "b3d2afbd3286a8e6c5c4e04bcfa92d44ada0e1cf322e2397b7ba7633bd5e8133"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/device_service/v1/list_devices_pb2.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/device_service/v1/list_devices_pb2.py",
+      "sha256": "d46d3e4c355d7cca3bf25da1f0e93afa009db4666a856c13fce55f9e6c209e28"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/device_service/v1/list_devices_pb2_grpc.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/device_service/v1/list_devices_pb2_grpc.py",
+      "sha256": "b3d2afbd3286a8e6c5c4e04bcfa92d44ada0e1cf322e2397b7ba7633bd5e8133"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/device_service/v1/reset_channel_pb2.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/device_service/v1/reset_channel_pb2.py",
+      "sha256": "80260271015afa8d7e117389cb7eedae1c65bab5daa8295cc1120a1309aa5146"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/device_service/v1/reset_channel_pb2_grpc.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/device_service/v1/reset_channel_pb2_grpc.py",
+      "sha256": "b3d2afbd3286a8e6c5c4e04bcfa92d44ada0e1cf322e2397b7ba7633bd5e8133"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/device_service/v1/shutdown_pb2.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/device_service/v1/shutdown_pb2.py",
+      "sha256": "ea22b9bc75967042e3dc1cfd7ced0363ccc2f392ac0ceac6029fe51155cd43b3"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/device_service/v1/shutdown_pb2_grpc.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/device_service/v1/shutdown_pb2_grpc.py",
+      "sha256": "b3d2afbd3286a8e6c5c4e04bcfa92d44ada0e1cf322e2397b7ba7633bd5e8133"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/device_service/v1/speed_profile_pb2.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/device_service/v1/speed_profile_pb2.py",
+      "sha256": "0e074f992c4da9f0397f50108fcbef05b18ac7f9bdb8a214709fe33eb7e5cdf1"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/device_service/v1/speed_profile_pb2_grpc.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/device_service/v1/speed_profile_pb2_grpc.py",
+      "sha256": "b3d2afbd3286a8e6c5c4e04bcfa92d44ada0e1cf322e2397b7ba7633bd5e8133"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/device_service/v1/status_pb2.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/device_service/v1/status_pb2.py",
+      "sha256": "a263f99df12aede6c55f37b4f3adb1dee840ddd96d0db270c63ffd406bef73b9"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/device_service/v1/status_pb2_grpc.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/device_service/v1/status_pb2_grpc.py",
+      "sha256": "b3d2afbd3286a8e6c5c4e04bcfa92d44ada0e1cf322e2397b7ba7633bd5e8133"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/models/v1/channel_extension_name_pb2.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/models/v1/channel_extension_name_pb2.py",
+      "sha256": "e660de08d3308c70233d41cfabc761ec4b64e4c5bace7108fe1c24d010eb803a"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/models/v1/channel_extension_name_pb2_grpc.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/models/v1/channel_extension_name_pb2_grpc.py",
+      "sha256": "b3d2afbd3286a8e6c5c4e04bcfa92d44ada0e1cf322e2397b7ba7633bd5e8133"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/models/v1/channel_info_pb2.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/models/v1/channel_info_pb2.py",
+      "sha256": "1b020956ef1fd032c231651e3625634d457fba5e5dddaae737a134aa26ce2b92"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/models/v1/channel_info_pb2_grpc.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/models/v1/channel_info_pb2_grpc.py",
+      "sha256": "b3d2afbd3286a8e6c5c4e04bcfa92d44ada0e1cf322e2397b7ba7633bd5e8133"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/models/v1/device_info_pb2.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/models/v1/device_info_pb2.py",
+      "sha256": "6fb5932c090d5315134c05ab7ced5e47a91346d962bf7df70487915ef5425a18"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/models/v1/device_info_pb2_grpc.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/models/v1/device_info_pb2_grpc.py",
+      "sha256": "b3d2afbd3286a8e6c5c4e04bcfa92d44ada0e1cf322e2397b7ba7633bd5e8133"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/models/v1/device_pb2.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/models/v1/device_pb2.py",
+      "sha256": "93db2a219485c7667d99b09c6aa2c4b2ec56f73659fc8930d97e6691392a0da1"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/models/v1/device_pb2_grpc.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/models/v1/device_pb2_grpc.py",
+      "sha256": "b3d2afbd3286a8e6c5c4e04bcfa92d44ada0e1cf322e2397b7ba7633bd5e8133"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/models/v1/driver_info_pb2.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/models/v1/driver_info_pb2.py",
+      "sha256": "853b8a57bce1263b84becebdb1e8703d2abfb264513f77166eac82cfb4fce222"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/models/v1/driver_info_pb2_grpc.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/models/v1/driver_info_pb2_grpc.py",
+      "sha256": "b3d2afbd3286a8e6c5c4e04bcfa92d44ada0e1cf322e2397b7ba7633bd5e8133"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/models/v1/lcd_info_pb2.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/models/v1/lcd_info_pb2.py",
+      "sha256": "eb3cf7670481d56076473a5e13bf355c7c52fc39c674bb05f1a164e2e177c3ae"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/models/v1/lcd_info_pb2_grpc.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/models/v1/lcd_info_pb2_grpc.py",
+      "sha256": "b3d2afbd3286a8e6c5c4e04bcfa92d44ada0e1cf322e2397b7ba7633bd5e8133"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/models/v1/lighting_modes_pb2.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/models/v1/lighting_modes_pb2.py",
+      "sha256": "c3a5516d3c09342a46d0ad17becda93515f7028a2812924a4602c81ad05dcb08"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/models/v1/lighting_modes_pb2_grpc.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/models/v1/lighting_modes_pb2_grpc.py",
+      "sha256": "b3d2afbd3286a8e6c5c4e04bcfa92d44ada0e1cf322e2397b7ba7633bd5e8133"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/models/v1/speed_options_pb2.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/models/v1/speed_options_pb2.py",
+      "sha256": "40b711e49f02928b1585b4c856f5ec8b84d5af402da070881f1f97b07aeef96d"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/models/v1/speed_options_pb2_grpc.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/models/v1/speed_options_pb2_grpc.py",
+      "sha256": "b3d2afbd3286a8e6c5c4e04bcfa92d44ada0e1cf322e2397b7ba7633bd5e8133"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/models/v1/status_pb2.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/models/v1/status_pb2.py",
+      "sha256": "184fc29175c1961b1e13e5f687d58e6d111ac96e0da3f1bb8776dd81a7efa16e"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/models/v1/status_pb2_grpc.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/models/v1/status_pb2_grpc.py",
+      "sha256": "b3d2afbd3286a8e6c5c4e04bcfa92d44ada0e1cf322e2397b7ba7633bd5e8133"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/models/v1/temp_info_pb2.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/models/v1/temp_info_pb2.py",
+      "sha256": "babeea6c5c4a3b2039124c1f8ade2dc5e5c0393472d7825451a021ea20d1f07f"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/coolercontrol/models/v1/temp_info_pb2_grpc.py",
+      "installed_path": "/opt/cc-bmc-adapter/coolercontrol/models/v1/temp_info_pb2_grpc.py",
+      "sha256": "b3d2afbd3286a8e6c5c4e04bcfa92d44ada0e1cf322e2397b7ba7633bd5e8133"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/run",
+      "installed_path": "/opt/cc-bmc-adapter/run",
+      "sha256": "e12d84df6d04be47e1af0be6a19b8ae76d38338bb4a1d508cac632cb6bfd58ea"
+    },
+    {
+      "repo_path": "integrations/asus-bmc/src/test_core.py",
+      "installed_path": "/opt/cc-bmc-adapter/test_core.py",
+      "sha256": "83c89f0c88b334c57e957a3381e2aa37d0392c184016274ab98c0babf7679403"
+    },
+    {
+      "repo_path": "deployments/blackwell0/rootfs/etc/apt/sources.list.d/coolercontrol.sources",
+      "installed_path": "/etc/apt/sources.list.d/coolercontrol.sources",
+      "sha256": "7282c85c099402d1a42e22aec5d306bfd7cb773885de1dcda42a9a6c77fd736c"
+    },
+    {
+      "repo_path": "deployments/blackwell0/rootfs/etc/coolercontrol/alerts.json",
+      "installed_path": "/etc/coolercontrol/alerts.json",
+      "sha256": "5543eb94b184549a0da889c4bbf364baf30615d8409c00b2af20aa860fe67c87"
+    },
+    {
+      "repo_path": "deployments/blackwell0/rootfs/etc/coolercontrol/calibrations.json",
+      "installed_path": "/etc/coolercontrol/calibrations.json",
+      "sha256": "e54b6e3e767b822f49b348df65bfd136f3c797735cba1491f629d31b2e4cc6eb"
+    },
+    {
+      "repo_path": "deployments/blackwell0/rootfs/etc/coolercontrol/config-ui.json",
+      "installed_path": "/etc/coolercontrol/config-ui.json",
+      "sha256": "af11ab1bb33fce10a1d1dbf8afa5daaa3ed934e75b48520c507e87d05e030260"
+    },
+    {
+      "repo_path": "deployments/blackwell0/rootfs/etc/coolercontrol/config.toml",
+      "installed_path": "/etc/coolercontrol/config.toml",
+      "sha256": "d17fc39d0d15654acdf6d524f663aaab40988d84384ac0375ac3cae84d5f4e38"
+    },
+    {
+      "repo_path": "deployments/blackwell0/rootfs/etc/coolercontrol/modes.json",
+      "installed_path": "/etc/coolercontrol/modes.json",
+      "sha256": "c682f696ac0c59b0f0d03f04e1eb60b29e871fad0876fa1c832fac4a520ce270"
+    },
+    {
+      "repo_path": "deployments/blackwell0/rootfs/etc/coolercontrol/overrides.toml",
+      "installed_path": "/etc/coolercontrol/overrides.toml",
+      "sha256": "c3dbde13155e3c203b33fb3798e9ac553c0758a07eb495be43739dadc18375d2"
+    },
+    {
+      "repo_path": "deployments/blackwell0/rootfs/etc/systemd/system/cc-bmc-adapter.service",
+      "installed_path": "/etc/systemd/system/cc-bmc-adapter.service",
+      "sha256": "2fb05d45ebbe8b45c5e4eeb8e3952b799c311e2522f4fb17747e912ca28dbd5d"
+    },
+    {
+      "repo_path": "deployments/blackwell0/rootfs/etc/systemd/system/coolercontrold.service.d/bmc-adapter.conf",
+      "installed_path": "/etc/systemd/system/coolercontrold.service.d/bmc-adapter.conf",
+      "sha256": "83c64bb4d00d2d11f5f8a984a16853527bc87c30e123b09d9b48264672156fca"
+    },
+    {
+      "repo_path": "deployments/blackwell0/rootfs/usr/share/keyrings/coolercontrol-archive-keyring.gpg",
+      "installed_path": "/usr/share/keyrings/coolercontrol-archive-keyring.gpg",
+      "sha256": "6e63b44f2a58df52e8383023c34d9bc01b26313dfe86bd0b254824f9a163870c"
+    },
+    {
+      "repo_path": "deployments/blackwell0/rootfs/var/lib/coolercontrol/bmc-adapter/baseline.json",
+      "installed_path": "/var/lib/coolercontrol/bmc-adapter/baseline.json",
+      "sha256": "76100d58413e9f37b1ae0d97eedeaa2cb88db5c075d9d10a289d6bae82692538"
+    },
+    {
+      "repo_path": "deployments/blackwell0/rootfs/var/lib/coolercontrol/bmc-adapter/calibration.json",
+      "installed_path": "/var/lib/coolercontrol/bmc-adapter/calibration.json",
+      "sha256": "ec14049890a1e3a1181f24d7e92d7faa27699c24039256b5bc93b5b0ea7f0545"
+    },
+    {
+      "repo_path": "deployments/blackwell0/rootfs/var/lib/coolercontrol/bmc-adapter/fixed-outputs.json",
+      "installed_path": "/var/lib/coolercontrol/bmc-adapter/fixed-outputs.json",
+      "sha256": "ec1ef190fe0f0a16f138d33efa5fd7a579ccca0f84df6d9339591233d89d3fb2"
+    },
+    {
+      "repo_path": "deployments/blackwell0/rootfs/var/lib/coolercontrol/bmc-adapter/known-live.json",
+      "installed_path": "/var/lib/coolercontrol/bmc-adapter/known-live.json",
+      "sha256": "f5c4cd521318dd9d8f245892e3b1c9217f4e4b1a6659e89abee83d62392cf6d0"
+    },
+    {
+      "repo_path": "deployments/blackwell0/rootfs/var/lib/coolercontrol/bmc-adapter/managed.json",
+      "installed_path": "/var/lib/coolercontrol/bmc-adapter/managed.json",
+      "sha256": "b43977e936087cabb3ef9e6996362104f2c56fe7e3af2dc1d51752f7577ea4ca"
+    },
+    {
+      "repo_path": "deployments/blackwell0/rootfs/var/lib/coolercontrol/bmc-adapter/visibility.json",
+      "installed_path": "/var/lib/coolercontrol/bmc-adapter/visibility.json",
+      "sha256": "065092afadf0a7bc37eb66de87af7dc68b3cc85318fc4951b0c1b4fb7d93d1fb"
+    },
+    {
+      "repo_path": "deployments/blackwell0/rootfs/var/lib/coolercontrol/plugins/custom-device/manifest.toml",
+      "installed_path": "/var/lib/coolercontrol/plugins/custom-device/manifest.toml",
+      "sha256": "2ad645bbb7ac16ddac18c4a95cb499619065b5759230299c7f89c47ac6d2cd9d"
+    }
+  ]
+}
